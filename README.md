@@ -23,11 +23,11 @@ Issue 投稿机器人与 `registry` 分支发布方式，并做了以下调整�
 | 索引结构   | 沿用 `{ schema, count, plugins }`，条目字段对齐 App 的 `MarketPlugin` 类型     |
 | 字段校验   | 必填 `@id`、`@name`、`@version`、`@author`、`@description`，长度上限与 App 端一致 |
 | `@id` 规则 | 全小写，仅 `[a-z0-9._-]`，与文件名一致——App 安装时会小写规范化，大写会导致「已安装」状态对不上 |
-| 初始内容   | `seed.json` 镜像收录上游 `registry` 分支现有条目，版权与维护权归各脚本作者     |
+| 初始内容   | `seed.json` 镜像收录上游 `registry` 分支现有条目（id 统一小写），版权与维护权归各脚本作者 |
 | 索引合并   | `registry.json` = `plugins/*.js`（本仓库收录）+ `seed.json`（镜像收录），同 id 以本仓库脚本为准 |
 
 App 侧同时保留上游索引与本站索引，并允许用户自行添加索引地址；两个索引同时启用时按
-`MarketPlugin.id` 去重，靠前的索引优先。
+小写化后的 `MarketPlugin.id` 去重（与安装时的 id 规范化一致），靠前的索引优先。
 
 ## 目录结构
 
