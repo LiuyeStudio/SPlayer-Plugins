@@ -1,0 +1,41 @@
+name: 新建插件
+description: 提交一个尚未收录的新插件
+title: "[新建] "
+labels: ["投稿"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先阅读插件开发文档：
+        https://github.com/LiuyeStudio/SPlayer-Next-Mobile/blob/main/docs/plugins/index.md
+        脚本头部必须声明 `@id`、`@name`、`@version`、`@author`、`@description`，其中 `@id` 全局唯一、
+        全小写、与 `plugins/<id>.js` 文件名一致，上架后不可更改。
+  - type: input
+    id: plugin-id
+    attributes:
+      label: 插件 @id
+      description: 与脚本头部 @id 一致，全局唯一，上架后不可更改
+      placeholder: 作者.插件名（全小写）
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 脚本
+      description: 把 .js 拖到此框上传，或粘贴脚本 raw 直链
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 说明
+      description: 功能、依赖、所需权限（@grant）等
+    validations:
+      required: false
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: 确认
+      options:
+        - label: 我对脚本内容与合法性负责，且脚本可被 Apache-2.0 / AGPL-3.0 项目引用
+          required: true

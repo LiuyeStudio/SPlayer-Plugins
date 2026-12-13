@@ -1,0 +1,24 @@
+name: validate
+
+on:
+  pull_request:
+    paths:
+      - "plugins/**"
+      - "seed.json"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/validate.mjs
+      # 索引字段必须能被 App 的 MarketPlugin 完整消费，生成一次以确认可解析
+      - run: REPO_RAW=https://raw.githubusercontent.com/${{ github.repository }}/main node scripts/build-registry.mjs

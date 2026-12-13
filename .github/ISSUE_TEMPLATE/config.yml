@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 插件开发文档
+    url: https://github.com/LiuyeStudio/SPlayer-Next-Mobile/blob/main/docs/plugins/index.md
+    about: 编写插件前请先阅读脚本头字段、可用 API 与编写规范
+  - name: 上游插件市场
+    url: https://github.com/SPlayer-Dev/plugins
+    about: 本仓库镜像收录的插件来自上游，原始提交与讨论可前往上游仓库
